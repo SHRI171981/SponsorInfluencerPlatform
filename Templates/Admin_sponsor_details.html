@@ -32,7 +32,7 @@
             text-align: center; /* Center-align text within cells */
         }
         table th {
-            background-color: #007bff;
+            background-color: #3b5bdb;
             color: white;
         }
         table tr:hover {
@@ -102,6 +102,7 @@
             vertical-align: middle; /* Align icon with text */
         }
     </style>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/theme.css') }}">
 </head>
 <body>
     <a href="/admin/sponsors/{{ admin_ID }}" class="go-back">Go Back</a>

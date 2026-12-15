@@ -59,7 +59,7 @@ def sponsor_campaigns(sponsor_ID):
     .limit(3)
     .all()
     )
-    return render_template('sponsor_campaigns.html',active=active_campaigns,complete=completed_campaigns,top_campaigns=top_campaigns,highest=highest,top_infs=top_infs,sponsor=sponsor)
+    return render_template('Sponsor_campaigns.html',active=active_campaigns,complete=completed_campaigns,top_campaigns=top_campaigns,highest=highest,top_infs=top_infs,sponsor=sponsor)
 
 @app.route('/sponsor/campaigns/top/<int:sponsor_ID>',methods=['GET'])
 @login_required(role='sponsor')
@@ -76,7 +76,7 @@ def sponsor_top_campaigns(sponsor_ID):
 def sponsor_campaign_create(sponsor_ID):
     sponsor_ID = int(sponsor_ID)
     if request.method == 'GET':
-        return render_template('sponsor_create_campaign.html', sponsor_ID=sponsor_ID)
+        return render_template('Sponsor_create_campaign.html', sponsor_ID=sponsor_ID)
     
     elif request.method == 'POST':
         name = request.form['campaignName']

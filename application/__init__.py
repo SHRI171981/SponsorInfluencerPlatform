@@ -6,7 +6,7 @@ from sqlalchemy import create_engine
 
 # Define the current directory and SQLite database URI
 base_dir = os.path.abspath(os.path.dirname(__file__))
-URI = "sqlite:///" + os.path.join(base_dir, '../db-directory', "models.db")
+URI = "sqlite:///" + os.path.join(base_dir, '../db-directory', "Models.db")
 engine=create_engine(URI)
 
 # Initialize Flask app and SQLAlchemy

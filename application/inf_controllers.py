@@ -8,20 +8,20 @@ from application.home_controllers import login_required
 @login_required(role='influencer')
 def influencer_home(influencer_ID):
     influencer=db.session.query(Influencer).filter(Influencer.InfluencerID==influencer_ID).one()
-    return render_template('influencer_home.html',influencer=influencer)
+    return render_template('Influencer_Home.html',influencer=influencer)
 
 @app.route('/influencer/profile/<int:influencer_ID>',methods=['GET'])
 @login_required(role='influencer')
 def influencer_profile(influencer_ID):
     influencer=db.session.query(Influencer).filter(Influencer.InfluencerID==influencer_ID).one()
-    return render_template('influencer_Profile.html',influencer=influencer)
+    return render_template('Influencer_Profile.html',influencer=influencer)
 
 @app.route('/influencer/profile/edit/<int:influencer_ID>',methods=['GET','POST'])
 @login_required(role='influencer')
 def influencer_profile_edit(influencer_ID):
     influencer=db.session.query(Influencer).filter(Influencer.InfluencerID==influencer_ID).one()
     if request.method=='GET':
-        return render_template('Influencer_profile_edit.html',influencer=influencer)
+        return render_template('Influencer_Profile_edit.html',influencer=influencer)
     elif request.method=='POST':
         influencer.Email=request.form['email']
         influencer.PhoneNo=request.form['phone']
@@ -64,7 +64,7 @@ def influencer_campaigns(influencer_ID):
                 )
         .scalar())
     ad_req=db.session.query(AdNegotiation).filter(AdNegotiation.InfluencerID==influencer.InfluencerID,AdNegotiation.Status=='Open').all()
-    return render_template('influencer_campaigns.html',active=active_campaigns,complete=completed_campaigns,top_campaigns=top_campaigns,top_sponsors=top_sponsors,influencer=influencer,threemonth_earnings=threemonth_earnings,requests=ad_req)
+    return render_template('Influencer_campaigns.html',active=active_campaigns,complete=completed_campaigns,top_campaigns=top_campaigns,top_sponsors=top_sponsors,influencer=influencer,threemonth_earnings=threemonth_earnings,requests=ad_req)
 
 @app.route('/influencer/campaigns/top/<int:influencer_ID>',methods=['GET'])
 @login_required(role='influencer')
@@ -74,7 +74,7 @@ def influencer_top_campaigns(influencer_ID):
                    .filter(Campaign.InfluencerID==influencer.InfluencerID)
                    .join(Sponsor,Campaign.SponsorID==Sponsor.SponsorID)
                    .order_by(Campaign.Budget.desc()).all())
-    return render_template('influencer_top_campaigns.html',top=top,influencer_ID=influencer_ID)
+    return render_template('Influencer_Top_campaigns.html',top=top,influencer_ID=influencer_ID)
 
 @app.route('/influencer/campaign/campaign_details/<int:influencer_ID>/<campaign_ID>',methods=["GET"])
 @login_required(role='influencer')
@@ -104,9 +104,9 @@ def influencer_top_sponsors(influencer_ID):
     .order_by(Campaign.Budget.desc())
     .all()
     )
-    return render_template('influencer_Top_sponsors.html',influencer_ID=influencer_ID,top=top)
+    return render_template('Influencer_Top_sponsors.html',influencer_ID=influencer_ID,top=top)
 
 @app.route('/influencer/earnings/<int:influencer_ID>',methods=['GET'])
 @login_required(role='influencer')
-def influencer_earnings(influncer_ID):
-    return render_template('influencer_Earnings.html')
+def influencer_earnings(influencer_ID):
+    return render_template('Influencer_Earnings.html')

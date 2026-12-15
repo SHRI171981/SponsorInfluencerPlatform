@@ -72,7 +72,7 @@
             padding: 12px;
         }
         .table thead th {
-            background-color: #007bff;
+            background-color: #3b5bdb;
             color: white;
         }
         .table tbody tr:hover {
@@ -85,7 +85,7 @@
         .link-container a {
             display: inline-block;
             padding: 10px 20px;
-            background-color: #007bff;
+            background-color: #3b5bdb;
             color: white;
             border-radius: 5px;
             text-decoration: none;
@@ -94,10 +94,11 @@
             font-size: large;
         }
         .link-container a:hover {
-            background-color: #0056b3;
+            background-color: #2f49b8;
             box-shadow: 0 6px 10px rgba(0, 0, 0, 0.2);
         }
     </style>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/theme.css') }}">
 </head>
 <body>
     {% if influencer %}
@@ -138,7 +139,7 @@
             {% if active %}
             <table id="active" class="table table-striped">
                 <thead>
-                    <th colspan="100%" style="background-color: darkblue;">Active Campaigns</th>
+                    <th colspan="100%" style="background-color: #2f49b8;">Active Campaigns</th>
                 </thead>
                 <thead>
                     <tr>
@@ -171,7 +172,7 @@
             {% if complete %}
             <table id="complete" class="table table-striped">
                 <thead>
-                    <th colspan="100%" style="background-color: darkblue;">Completed Campaigns</th>
+                    <th colspan="100%" style="background-color: #2f49b8;">Completed Campaigns</th>
                 </thead>
                 <thead>
                     <tr>
@@ -204,7 +205,7 @@
             {% if requests and requests|length > 0 %}
             <table id="requests" class="table table-striped">
                 <thead>
-                    <th colspan="100%" style="background-color: darkblue;">New Ad-Requests</th>
+                    <th colspan="100%" style="background-color: #2f49b8;">New Ad-Requests</th>
                 </thead>
                 <thead>
                     <tr>
