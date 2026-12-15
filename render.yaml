@@ -6,6 +6,7 @@ services:
     name: shri-sponsor-platform
     runtime: python
     plan: free
+    region: singapore
     buildCommand: pip install -r Requirements.txt
     # run from the repo root: charts and uploads are written to relative static/ paths
     startCommand: gunicorn app:app --bind 0.0.0.0:$PORT --workers 1 --threads 2 --timeout 120
