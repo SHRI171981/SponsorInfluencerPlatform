@@ -12,11 +12,11 @@ body {
 
 a {
     text-decoration: none;
-    color: #007bff;
+    color: #3b5bdb;
 }
 
 a:hover {
-    color: #0056b3;
+    color: #2f49b8;
 }
 
 .container {
@@ -38,7 +38,7 @@ a:hover {
 .header a {
     font-size: 18px;
     font-weight: bold;
-    color: #007bff;
+    color: #3b5bdb;
     text-align: left;
 }
 
@@ -63,7 +63,7 @@ h1 {
 }
 
 .profile-picture a {
-    color: #007bff;
+    color: #3b5bdb;
 }
 
 .section {
@@ -92,11 +92,11 @@ h1 {
     margin-top: 20px;
     font-size: 18px;
     color: #fff;
-    background-color: #007bff;
+    background-color: #3b5bdb;
     padding: 10px 0;
     border-radius: 5px;
 }
 
 .edit-link:hover {
-    background-color: #0056b3;
+    background-color: #2f49b8;
 }
