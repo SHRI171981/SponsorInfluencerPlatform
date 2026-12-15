@@ -1,0 +1,17 @@
+# Render Blueprint: Sponsor/Influencer platform (a single server-rendered Flask app).
+# In Render: New > Blueprint > pick this repo. The SQLite demo database ships with the repo,
+# so the app comes up with data; changes made on the free tier are lost when it restarts.
+services:
+  - type: web
+    name: shri-sponsor-platform
+    runtime: python
+    plan: free
+    buildCommand: pip install -r Requirements.txt
+    # run from the repo root: charts and uploads are written to relative static/ paths
+    startCommand: gunicorn app:app --bind 0.0.0.0:$PORT --workers 1 --threads 2 --timeout 120
+    healthCheckPath: /home
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.13.5
+      - key: SECRET_KEY
+        generateValue: true
