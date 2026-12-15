@@ -108,5 +108,5 @@ def influencer_top_sponsors(influencer_ID):
 
 @app.route('/influencer/earnings/<int:influencer_ID>',methods=['GET'])
 @login_required(role='influencer')
-def influencer_earnings(influncer_ID):
+def influencer_earnings(influencer_ID):
     return render_template('influencer_Earnings.html')
