@@ -13,5 +13,5 @@ engine=create_engine(URI)
 app = Flask(__name__, static_folder='../static', template_folder='../Templates')
 app.config['SQLALCHEMY_DATABASE_URI'] = URI
 app.config['SQLALCHEMY_TRACK_MODIFICATIONS'] = False  # Disable modification tracking
-app.config['SECRET_KEY'] = 'secret_key'
+app.config['SECRET_KEY'] = os.environ.get('SECRET_KEY', 'secret_key')  # set SECRET_KEY on a host
 db = SQLAlchemy(app)
