@@ -42,10 +42,10 @@
             padding: 12px;
             text-align: left;
             border-bottom: 2px solid #ddd;
-            overflow: hidden;
-            text-overflow: ellipsis;
-            white-space: nowrap;
+            white-space: normal; word-break: break-word;
         }
+        td:last-child { white-space: nowrap; word-break: normal; }
+        td:last-child form { display: inline-block; margin: 0 4px 0 0; }
         th {
             background-color: #3b5bdb;
             color: white;
@@ -60,14 +60,14 @@
             justify-content: center;
         }
         .button {
-            padding: 10px 15px;
+            padding: 8px 12px;
             border: none;
             border-radius: 5px;
             cursor: pointer;
             text-decoration: none;
             color: white;
             text-align: center;
-            font-size: 16px;
+            font-size: 14px;
             font-weight: bold;
             transition: all 0.3s ease;
             box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
@@ -81,20 +81,21 @@
             transform: translateY(-2px);
         }
         .delete {
-            background: linear-gradient(135deg, #795548, #5d4037);
+            background: linear-gradient(135deg, #ef4444, #dc2626);
         }
         .delete:hover {
-            background: linear-gradient(135deg, #5d4037, #795548);
+            background: linear-gradient(135deg, #dc2626, #ef4444);
             box-shadow: 0 6px 10px rgba(0, 0, 0, 0.2);
             transform: translateY(-2px);
         }
         .go-back {
             display: block;
-            background-color: beige;
+            background-color: #e2e8f0;
             padding: 10px 20px;
             border-radius: 5px;
             text-decoration: none;
-            color: black;
+            color: #0f172a;
+            font-weight: 600;
             font-size: 16px;
             text-align: center;
             transition: background-color 0.3s ease, box-shadow 0.3s ease;
@@ -102,7 +103,7 @@
             margin-top: 20px;
         }
         .go-back:hover {
-            background-color: #e0d8d8;
+            background-color: #cbd5e1;
             box-shadow: 0 6px 10px rgba(0, 0, 0, 0.2);
         }
         .no-requests {
